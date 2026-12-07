@@ -1,0 +1,6 @@
+# Minimal bundled OUI snapshot; format: six hexadecimal prefix digits, then vendor name.
+# This intentionally small list is not a complete IEEE registry.
+00000C Cisco Systems, Inc.
+001B63 Apple, Inc.
+005056 VMware, Inc.
+080027 PCS Systemtechnik GmbH

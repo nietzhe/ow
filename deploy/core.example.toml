@@ -1,0 +1,14 @@
+# Replace these example IDs with the numeric users/groups allowed to use ow.
+# A group match includes the peer's primary and supplementary groups.
+socket_path = "/run/ow/control.sock"
+state_path = "/var/lib/ow/state.json"
+
+# Set the wired LAN interface before applying any device policy.
+# lan_interface = "enp0s3"
+
+allowed_uids = [1000]
+allowed_gids = [1000]
+
+max_request_bytes = 16384
+requests_per_second = 10
+rate_limit_burst = 20

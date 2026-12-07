@@ -1,0 +1,6 @@
+[tool.uv.workspace]
+members = ["ow-cli"]
+
+[tool.pyright]
+extraPaths = ["ow-cli/src"]
+typeCheckingMode = "basic"

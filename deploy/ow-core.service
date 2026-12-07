@@ -1,0 +1,37 @@
+[Unit]
+Description=ow LAN pacing daemon
+
+After=network-online.target dbus.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ow
+Group=ow
+ExecStart=/usr/local/bin/ow-core --config /etc/ow/core.toml
+ExecStopPost=/usr/local/bin/ow-core --config /etc/ow/core.toml --restore-all
+Restart=on-failure
+RestartSec=2s
+TimeoutStopSec=20s
+KillSignal=SIGTERM
+UMask=0077
+RuntimeDirectory=ow
+RuntimeDirectoryMode=0750
+StateDirectory=ow
+StateDirectoryMode=0700
+AmbientCapabilities=CAP_NET_ADMIN CAP_NET_RAW
+CapabilityBoundingSet=CAP_NET_ADMIN CAP_NET_RAW
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict
+ProtectControlGroups=yes
+ProtectKernelLogs=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_PACKET AF_NETLINK
+RestrictSUIDSGID=yes
+LockPersonality=yes
+SystemCallArchitectures=native
+# Deliberately leave ProtectKernelTunables unset: ow-core must write and restore network sysctls.
+
+[Install]
+WantedBy=multi-user.target
